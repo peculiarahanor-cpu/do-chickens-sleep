@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do Chickens Sleep? | A Cluck-Science Explainer</title>
+<meta name="description" content="Yes, chickens sleep — and their sleep is stranger and smarter than you might think. Explore roosts, REM sleep, night vision, clocks and dreams, backed by real science.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff7ec;
+    --bg-2:#f8ecdb;
+    --card:#fffdf8;
+    --ink:#2a1f1a;
+    --ink-2:#5c4a40;
+    --ink-3:#8a776a;
+    --line:#ead9c3;
+    --accent:#e4572e;
+    --accent-ink:#fff;
+    --accent-soft:#fde3d7;
+    --night:#1d1b3a;
+    --night-2:#2c2859;
+    --night-ink:#f2eefc;
+    --night-ink-2:#bdb5da;
+    --sun:#f6b319;
+    --teal:#2a9d8f;
+    --teal-soft:#dff3ef;
+    --purple:#7b61c9;
+    --purple-soft:#ece6fb;
+    --shadow:0 1px 0 rgba(42,31,26,.04), 0 12px 30px -12px rgba(42,31,26,.18);
+    --radius:20px;
+    --max:1120px;
+  }
+  html[data-theme="dark"]{
+    --bg:#141221;
+    --bg-2:#1b1830;
+    --card:#201d3a;
+    --ink:#f4f0ff;
+    --ink-2:#cdc5e4;
+    --ink-3:#9a90b8;
+    --line:#34305a;
+    --accent:#ff7a52;
+    --accent-ink:#1a1220;
+    --accent-soft:#3c2436;
+    --teal:#4fd0bf;
+    --teal-soft:#1e3a3c;
+    --purple:#a994ff;
+    --purple-soft:#2d2650;
+    --shadow:0 1px 0 rgba(0,0,0,.3), 0 14px 34px -14px rgba(0,0,0,.6);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.65;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+    transition:background .4s ease,color .4s ease;
+  }
+  h1,h2,h3,.serif{font-family:"Fraunces",Georgia,serif;letter-spacing:-.01em}
+  a{color:var(--accent)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+  .muted{color:var(--ink-2)}
+
+  /* progress bar */
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--sun),var(--accent));z-index:100;transition:width .1s linear}
+
+  /* nav */
+  nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;gap:16px;height:64px;max-width:var(--max);margin:0 auto;padding:0 24px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Fraunces",serif;font-weight:800;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+  .brand svg{width:34px;height:34px}
+  .nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  .nav-links a{color:var(--ink-2);text-decoration:none;font-size:.9rem;font-weight:600;padding:8px 12px;border-radius:999px;transition:.2s}
+  .nav-links a:hover{background:var(--accent-soft);color:var(--ink)}
+  .theme-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);width:40px;height:40px;border-radius:12px;cursor:pointer;display:grid;place-items:center;font-size:1.1rem;transition:.2s}
+  .theme-btn:hover{transform:rotate(-12deg)}
+
+  /* hero */
+  header.hero{position:relative;overflow:hidden;padding:72px 0 96px}
+  header.hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 82% 22%, rgba(246,179,25,.22), transparent 42%),
+      radial-gradient(circle at 8% 85%, rgba(42,157,143,.12), transparent 40%);
+    pointer-events:none;
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.02;font-weight:800;margin:14px 0 18px}
+  .hero h1 em{font-style:italic;font-weight:500;color:var(--accent)}
+  .hero p.lead{font-size:1.18rem;color:var(--ink-2);max-width:34em;margin:0 0 28px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:.98rem;text-decoration:none;cursor:pointer;border:none;transition:.2s;font-family:inherit}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(228,87,46,.7)}
+  .btn-ghost{border:1.5px solid var(--line);color:var(--ink);background:transparent}
+  .btn-ghost:hover{background:var(--card)}
+  .hero-stat{display:flex;gap:26px;margin-top:38px;flex-wrap:wrap}
+  .hero-stat b{display:block;font-family:"Fraunces",serif;font-size:1.9rem;line-height:1.1}
+  .hero-stat span{font-size:.85rem;color:var(--ink-3);max-width:12em;display:block}
+
+  /* hero art */
+  .hero-art{position:relative;aspect-ratio:1/.92;max-width:520px;margin-left:auto;min-height:360px;overflow:hidden;border-radius:36px}
+  .sky{
+    position:absolute;inset:0;border-radius:36px;overflow:hidden;
+    background:linear-gradient(180deg,#231f54 0%,#3a3177 38%,#8a5c8f 70%,#f09a5b 100%);
+    box-shadow:var(--shadow);
+  }
+  .stars{position:absolute;inset:0}
+  .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 3s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+  .moon{position:absolute;top:12%;right:14%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fff8dc,#f6d98b 60%,#e8b95e);box-shadow:0 0 44px rgba(246,217,139,.55)}
+  .hill{position:absolute;bottom:-1px;left:-10%;width:120%;height:24%;border-radius:50% 50% 0 0/100% 100% 0 0}
+  .ground-back{position:absolute;bottom:-1px;left:-10%;width:120%;height:20%;background:#161432;border-radius:50% 50% 0 0/100% 100% 0 0}
+  .ground-front{position:absolute;bottom:-1px;left:-10%;width:120%;height:30%;background:#0f0d26;border-radius:50% 50% 0 0/100% 100% 0 0}
+  /* coop + perches */
+  .coop{position:absolute;bottom:22%;left:50%;transform:translateX(-50%);width:58%;height:26%;z-index:2}
+  .coop-roof{position:absolute;top:0;left:-8%;width:116%;height:46%;background:#cf5a3a;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:4px}
+  .coop-roof::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(0,0,0,.12) 14px 16px)}
+  .coop-body{position:absolute;top:44%;left:4%;width:92%;height:56%;background:#8a4a32;border-radius:6px 6px 4px 4px;display:flex;align-items:center;justify-content:center}
+  .coop-body::before{content:"";position:absolute;top:0;left:0;right:0;height:100%;background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 2px,transparent 2px 12px);border-radius:inherit;pointer-events:none}
+  .chimney{position:absolute;top:-14%;left:16%;width:9%;height:22%;background:#b24a2e;border-radius:3px 3px 0 0;z-index:-1}
+  .hole{width:34%;height:72%;border-radius:50% 50% 12% 12%;background:#141230;box-shadow:inset 0 0 0 4px #6e3826}
+  .perch{position:absolute;bottom:14%;width:76%;height:8px;left:12%;border-radius:99px;background:#c98a52;z-index:3;box-shadow:0 3px 0 #6f4424}
+  .hen{position:absolute;z-index:4;width:15%;height:auto}
+  .hen.p1{left:31%;bottom:16%;animation:bob 3.4s ease-in-out infinite}
+  .hen.p2{left:45%;bottom:16%;animation:bob 3.8s ease-in-out infinite .6s}
+  .hen.p3{left:56%;bottom:16%;animation:bob 3.2s ease-in-out infinite 1.1s}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-1.5deg)}}
+  .zzz{position:absolute;font-family:"Fraunces",serif;font-weight:700;color:#fff;opacity:0;animation:zzz 3.6s ease-out infinite}
+  .zzz.z1{left:56%;bottom:47%;font-size:1.1rem;animation-delay:0s}
+  .zzz.z2{left:60%;bottom:53%;font-size:1.4rem;animation-delay:1.2s}
+  .zzz.z3{left:65%;bottom:60%;font-size:1.8rem;animation-delay:2.4s}
+  @keyframes zzz{0%{opacity:0;transform:translate(0,0) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translate(14px,-28px) scale(1.1)}}
+  .art-tag{position:absolute;left:18px;bottom:18px;z-index:6;background:rgba(20,17,45,.72);color:#fff;padding:7px 12px;border-radius:999px;font-size:.78rem;font-weight:600;letter-spacing:.04em;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.16)}
+
+  /* sections */
+  section{padding:84px 0;position:relative}
+  section.alt{background:var(--bg-2)}
+  .sec-head{max-width:680px;margin-bottom:44px}
+  .sec-head h2{font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.1;margin:10px 0 14px;font-weight:800}
+  .sec-head p{margin:0;color:var(--ink-2);font-size:1.05rem}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* answer cards */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);transition:.25s}
+  .card:hover{transform:translateY(-4px)}
+  .card .ico{font-size:1.7rem;margin-bottom:10px;display:inline-block}
+  .card h3{margin:0 0 8px;font-size:1.22rem}
+  .card p{margin:0;font-size:.95rem;color:var(--ink-2)}
+  .card.wide{grid-column:span 2}
+  .card.big{grid-column:span 2;background:linear-gradient(135deg,var(--night),var(--night-2));color:var(--night-ink);border-color:transparent}
+  .card.big p{color:var(--night-ink-2)}
+
+  /* stages */
+  .stages{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .stage{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;position:relative;overflow:hidden}
+  .stage .tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-bottom:14px}
+  .stage.sws .tag{background:var(--purple-soft);color:var(--purple)}
+  .stage.rem .tag{background:var(--accent-soft);color:var(--accent)}
+  .stage h3{margin:0 0 8px;font-size:1.55rem}
+  .stage p{margin:0 0 16px;color:var(--ink-2);font-size:.98rem}
+  /* eeg */
+  .eeg{height:96px;width:100%;background:var(--bg-2);border-radius:16px;border:1px solid var(--line);overflow:hidden;position:relative}
+  .eeg svg{position:absolute;inset:0;width:200%;height:100%}
+  .eeg .trace-a{animation:slide 9s linear infinite}
+  .eeg .trace-b{animation:slide 2.6s linear infinite}
+  .stage.paused .trace-a,.stage.paused .trace-b{animation-play-state:paused}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .facts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+  .facts li{position:relative;padding-left:24px;font-size:.95rem;color:var(--ink-2)}
+  .facts li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .stage.sws .facts li::before{background:var(--purple)}
+
+  /* clock */
+  .clock-wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+  .clock-panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:var(--shadow)}
+  .clock-svg{width:100%;max-width:420px;margin:0 auto;display:block}
+  .clock-svg .face{fill:var(--bg-2);stroke:var(--line)}
+  .clock-svg .ring{fill:none;stroke-width:10;stroke-linecap:round}
+  #arc-night{stroke:var(--night-2)}
+  html[data-theme="dark"] #arc-night{stroke:#5751a6}
+  .clock-svg text{fill:var(--ink-2);font-family:"Inter",sans-serif;font-size:11px;font-weight:600}
+  .clock-svg .day-label{fill:var(--ink-2)}
+  .clock-svg .ring{fill:none;stroke-width:10;stroke-linecap:round}
+  #arc-night{stroke:#5751a6}
+  html[data-theme="dark"] #arc-night{stroke:#6a63c2}
+  .clock-svg text{fill:var(--ink-2);font-family:"Inter",sans-serif;font-size:11px;font-weight:600}
+  html[data-theme="dark"] #lbl-noon,html[data-theme="dark"] #lbl-6{fill:#f6d98b}
+  .clock-svg .big-ico{font-size:30px}
+  #hand{transform-origin:180px 180px;transition:transform .6s cubic-bezier(.3,1.3,.5,1);filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
+  html[data-theme="dark"] #hand{filter:drop-shadow(0 0 6px rgba(0,0,0,.7))}
+  .day-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+  .chip{padding:9px 6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink-2);font-size:.82rem;font-weight:700;cursor:pointer;text-align:center;transition:.2s;font-family:inherit}
+  .chip:hover{border-color:var(--accent)}
+  .chip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .status-box{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 16px;border-radius:16px;background:var(--bg-2)}
+  .status-dot{width:12px;height:12px;border-radius:50%;background:var(--sun);flex:none;box-shadow:0 0 0 5px rgba(246,179,25,.2)}
+  .status-dot.night{background:var(--purple);box-shadow:0 0 0 5px rgba(123,97,201,.2)}
+  .status-dot.eve{background:var(--accent);box-shadow:0 0 0 5px rgba(228,87,46,.2)}
+  .status-box b{display:block;font-size:1rem}
+  .status-box span{font-size:.9rem;color:var(--ink-2)}
+  .stage-list{display:grid;gap:12px;margin-top:22px;padding:0;list-style:none}
+  .stage-list li{padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:.95rem;color:var(--ink-2);transition:border-color .3s,background .3s,transform .3s}
+  .stage-list li.now{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);transform:translateX(4px)}
+  .stage-list b{color:var(--ink)}
+
+  /* myth cards */
+  .myths{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .myth{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px}
+  .myth .q{font-family:"Fraunces",serif;font-size:1.2rem;font-weight:600;line-height:1.3}
+  .myth .q .mark{display:inline-block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:8px;background:var(--accent-soft);color:var(--accent)}
+  .myth .a{padding:14px 16px;border-radius:16px;background:var(--teal-soft);color:var(--ink);font-size:.93rem;display:none}
+  .myth .a b{color:var(--teal)}
+  .myth.open .a{display:block;animation:pop .3s ease}
+  .myth .a .mark{display:inline-block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:8px;background:rgba(42,157,143,.18);color:var(--teal)}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .myth button{margin-top:auto;align-self:flex-start;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:.86rem;padding:9px 16px;border-radius:999px;cursor:pointer;transition:.2s;font-family:inherit}
+  .myth button:hover{border-color:var(--teal);color:var(--teal)}
+
+  /* numbers */
+  .num-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+  .num{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:left}
+  .num b{font-family:"Fraunces",serif;font-size:2.2rem;display:block;line-height:1.05;color:var(--accent)}
+  .num span{font-size:.9rem;color:var(--ink-2);display:block;margin-top:6px}
+  .chart-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+  .chart-card h3{margin:0 0 6px;font-size:1.3rem}
+  .chart-card p{margin:0;color:var(--ink-2);font-size:.95rem}
+  .donut{width:100%;max-width:270px;margin:0 auto;display:block}
+  .legend{display:grid;gap:10px;margin-top:16px;font-size:.92rem}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px}
+  .donut circle{transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1),stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+
+  /* quiz */
+  .quiz{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:var(--shadow)}
+  .quiz-top{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;font-weight:700;color:var(--ink-3);margin-bottom:8px}
+  .qbar{height:8px;border-radius:99px;background:var(--bg-2);overflow:hidden;margin-bottom:24px}
+  .qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--accent));transition:width .4s ease;border-radius:99px}
+  .quiz h3{font-size:1.45rem;margin:0 0 18px;line-height:1.3}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:15px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:1rem;font-family:inherit;cursor:pointer;transition:.18s}
+  .opt:hover:not(:disabled){border-color:var(--accent);transform:translateX(3px)}
+  .opt .key{width:28px;height:28px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:none}
+  .opt.correct{border-color:var(--teal);background:var(--teal-soft)}
+  .opt.correct .key{background:var(--teal);color:#fff}
+  .opt.wrong{border-color:var(--accent);background:var(--accent-soft)}
+  .opt:disabled{cursor:default;opacity:.85}
+  .opt.correct,.opt.wrong{opacity:1}
+  .feedback{margin-top:16px;padding:16px 18px;border-radius:16px;background:var(--bg-2);font-size:.95rem;color:var(--ink-2);display:none}
+  .feedback.show{display:block;animation:pop .3s ease}
+  .feedback b{color:var(--ink)}
+  .quiz-actions{display:flex;justify-content:flex-end;margin-top:18px}
+  .quiz-result{text-align:center;padding:10px 0}
+  .quiz-result .score{font-family:"Fraunces",serif;font-size:4rem;font-weight:800;color:var(--accent);line-height:1}
+  .quiz-result p{color:var(--ink-2);max-width:28em;margin:10px auto 22px}
+
+  /* sources */
+  .sources{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .src{display:flex;gap:14px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:18px;text-decoration:none;color:var(--ink);transition:.2s}
+  .src:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .src .n{font-family:"Fraunces",serif;font-weight:800;color:var(--accent);font-size:1.1rem;flex:none}
+  .src b{display:block;font-size:.94rem;line-height:1.35}
+  .src span{font-size:.82rem;color:var(--ink-3)}
+  .note{margin-top:22px;padding:18px 22px;border-radius:18px;background:var(--accent-soft);font-size:.92rem;color:var(--ink-2)}
+  .note b{color:var(--ink)}
+
+  footer{padding:44px 0 56px;border-top:1px solid var(--line)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--ink-3);font-size:.88rem}
+  .foot .brand{font-size:1rem}
+
+  @media (max-width:960px){
+    .hero-grid,.clock-wrap,.chart-card{grid-template-columns:1fr}
+    .hero-art{margin:0 auto;max-width:440px}
+    .cards{grid-template-columns:1fr 1fr}
+    .card.big,.card.wide{grid-column:span 2}
+    .myths{grid-template-columns:1fr 1fr}
+    .num-grid{grid-template-columns:repeat(3,1fr)}
+    .nav-links{display:none}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    section{padding:60px 0}
+    header.hero{padding:44px 0 64px}
+    .stages{grid-template-columns:1fr}
+    .myths{grid-template-columns:1fr}
+    .num-grid{grid-template-columns:1fr 1fr}
+    .sources{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+    .card.big,.card.wide{grid-column:auto}
+    .hero-stat{gap:18px}
+    .hero-stat b{font-size:1.5rem}
+    .quiz{padding:24px 18px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="brand" aria-label="Chicken Sleep home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fde3d7"/><path d="M10 24c0-5 4-9 9-9 2-3 6-4 9-2l-3 3c3 0 6 2 6 5l-5-1c0 4-4 7-9 7-4 0-7-1-7-3z" fill="#e4572e"/><circle cx="27" cy="19" r="1.3" fill="#2a1f1a"/><path d="M29 21l3 1-3 1z" fill="#f6b319"/></svg>
+      Cluck&nbsp;Science
+    </a>
+    <div class="nav-links">
+      <a href="#answer">The answer</a>
+      <a href="#stages">Sleep stages</a>
+      <a href="#night">A night</a>
+      <a href="#myths">Myths</a>
+      <a href="#numbers">Numbers</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#sources">Sources</a>
+    </div>
+    <button class="theme-btn" id="themeBtn" aria-label="Switch between day and night theme" title="Day / night mode">🌙</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Cluck Science · Explainer</span>
+      <h1>Do chickens <em>sleep?</em></h1>
+      <p class="lead">Yes — and they do it in a way that is honestly stranger than most people assume. They climb, they sway, they may even dream. Let's break down what the science actually shows.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#answer">Get the short answer</a>
+        <a class="btn btn-ghost" href="#quiz">Test yourself</a>
+      </div>
+      <div class="hero-stat">
+        <div><b>2</b><span>distinct sleep stages, like us</span></div>
+        <div><b>~70–80%</b><span>of a dark night spent asleep</span></div>
+        <div><b>~2 h</b><span>before dawn, roosters start crowing</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="sky">
+        <div class="stars" id="stars"></div>
+        <div class="moon"></div>
+        <div class="coop">
+          <div class="chimney"></div>
+          <div class="coop-roof"></div>
+          <div class="coop-body"><div class="hole"></div></div>
+        </div>
+        <div class="perch"></div>
+        <svg class="hen p1" viewBox="0 0 60 50"><path d="M14 30c0-9 7-15 16-15 3-4 9-7 14-4l-5 4c5 0 9 3 10 8l-8-2c0 8-7 13-16 13-6 0-11-1-11-4z" fill="#fff4e3"/><circle cx="43" cy="22" r="1.8" fill="#2a1f1a"/><path d="M45 25l6 2-6 2z" fill="#f6b319"/><path d="M9 31l8-4v8z" fill="#fff4e3"/><path d="M27 1c2 3 5 3 7 0 2 3 1 6-3 7-4 0-6-3-4-7z" fill="#e4572e"/></svg>
+        <svg class="hen p2" viewBox="0 0 60 50"><path d="M14 30c0-9 7-15 16-15 3-4 9-7 14-4l-5 4c5 0 9 3 10 8l-8-2c0 8-7 13-16 13-6 0-11-1-11-4z" fill="#d9a15e"/><circle cx="43" cy="22" r="1.8" fill="#2a1f1a"/><path d="M45 25l6 2-6 2z" fill="#f6b319"/><path d="M9 31l8-4v8z" fill="#d9a15e"/></svg>
+        <svg class="hen p3" viewBox="0 0 60 50"><path d="M14 30c0-9 7-15 16-15 3-4 9-7 14-4l-5 4c5 0 9 3 10 8l-8-2c0 8-7 13-16 13-6 0-11-1-11-4z" fill="#f7e6c9"/><circle cx="43" cy="22" r="1.8" fill="#2a1f1a"/><path d="M45 25l6 2-6 2z" fill="#f6b319"/><path d="M9 31l8-4v8z" fill="#f7e6c9"/><path d="M27 1c2 3 5 3 7 0 2 3 1 6-3 7-4 0-6-3-4-7z" fill="#e4572e"/></svg>
+        <span class="zzz z1">z</span><span class="zzz z2">z</span><span class="zzz z3">Z</span>
+        <div class="ground-back"></div>
+        <div class="ground-front"></div>
+      </div>
+      <div class="art-tag">Roosting on the top perch · just after dusk</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ANSWER ============ -->
+<section id="answer" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The short answer</span>
+      <h2>Yes. Chickens sleep every night — and most of a dark night.</h2>
+      <p>Chickens are diurnal animals, like us. As the light fades they head for a high roost, settle down close together, and doze through the dark. Brain-wave recordings (EEGs) of laying hens show they spend roughly <strong>70–80%</strong> of a 10–12 hour dark period asleep.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card reveal">
+        <span class="ico">🌙</span>
+        <h3>They really sleep</h3>
+        <p>EEG recordings show the same slow, high-amplitude brain waves of deep sleep that we have — plus short bursts of REM sleep.</p>
+      </div>
+      <div class="card reveal">
+        <span class="ico">🪵</span>
+        <h3>Up high, on a perch</h3>
+        <p>At dusk, over 90% of hens climb onto perches within 10 minutes of lights-off — the top perch is the favourite spot.</p>
+      </div>
+      <div class="card reveal">
+        <span class="ico">⏰</span>
+        <h3>An inner clock</h3>
+        <p>Roosters crow about 2 hours before dawn even in constant dim light, driven by a body clock that runs on a ~23.8 h cycle.</p>
+      </div>
+      <div class="card reveal">
+        <span class="ico">👁️</span>
+        <h3>One eye open?</h3>
+        <p>Chicks can doze with one eye shut — a sign the brain handles sleep differently when it wants to stay alert.</p>
+      </div>
+      <div class="card wide reveal">
+        <span class="ico">🔎</span>
+        <h3>But the details are wild</h3>
+        <p>Their REM sleep comes in tiny sparks of seconds, not long stretches. Their sleep is regulated by the seasons and the lights we leave on. And how much they sleep is not a fixed number: a hen in a winter coop may sleep far longer than one in summer.</p>
+      </div>
+      <div class="card big reveal">
+        <span class="ico">💡</span>
+        <h3>The one-line takeaway</h3>
+        <p>Chickens sleep like us in the broad strokes — two sleep stages, a nightly rhythm, a need for rest — but they do it in their own very bird-specific way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STAGES ============ -->
+<section id="stages">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Inside the sleeping brain</span>
+      <h2>Two kinds of sleep, one very bird-like twist</h2>
+      <p>With electrodes on the head, scientists found chickens have both slow-wave sleep and REM sleep. That was a surprise decades ago — birds are not mammals, yet their sleep looked familiar. The differences are what make it fascinating.</p>
+    </div>
+
+    <div class="stages">
+      <article class="stage sws reveal" id="stageSws">
+        <span class="tag">Slow-wave sleep · NREM</span>
+        <h3>Deep, quiet, rhythmic</h3>
+        <p>Brain waves become slow and large — peaking around 2 Hz. These slow waves ripple across the brain, and their strength falls through the night, just as it does in mammals that have been awake too long.</p>
+        <div class="eeg" aria-label="Illustration of slow-wave EEG trace">
+          <svg viewBox="0 0 800 96" preserveAspectRatio="none" aria-hidden="true">
+            <path class="trace-a" d="" stroke="#7b61c9" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <ul class="facts">
+          <li>Most of the night: about 60–72% of the dark period (estimates vary by flock and study).</li>
+          <li>Hens often sleep sitting or standing still, head tucked.</li>
+          <li>Body temperature and heart rate drop after lights-off.</li>
+        </ul>
+      </article>
+
+      <article class="stage rem reveal" id="stageRem">
+        <span class="tag">REM sleep · paradoxical</span>
+        <h3>Awake-looking brain, twitchy body</h3>
+        <p>The brain looks awake again, eyes dart and muscles twitch — but the bird is asleep. In chickens, REM arrives in hundreds of tiny episodes, most only seconds long.</p>
+        <div class="eeg" aria-label="Illustration of REM EEG trace">
+          <svg viewBox="0 0 800 96" preserveAspectRatio="none" aria-hidden="true">
+            <path class="trace-b" d="" stroke="#e4572e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <ul class="facts">
+          <li>Episodes are brief — often under 10 seconds.</li>
+          <li>No full-body paralysis: birds can REM-sleep while standing, even on one leg.</li>
+          <li>REM gets more common as the night goes on, and in chicks it's linked to learning.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A NIGHT ============ -->
+<section id="night" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">From dusk to dawn</span>
+      <h2>A night in the life of a chicken</h2>
+      <p>Pick a day of the year, then drag the sun hand around the clock (or just watch it autoplay). As the hours of daylight change, so does the length of the chickens' night.</p>
+    </div>
+
+    <div class="clock-wrap">
+      <div class="clock-panel reveal">
+        <svg class="clock-svg" viewBox="0 0 360 360" role="img" aria-label="24-hour clock showing day and night">
+          <circle class="face" cx="180" cy="180" r="168"/>
+          <!-- 24h ring: 24h -> 163.4 deg (6:00 top, 18:00 bottom) -->
+          <circle class="ring" id="arc-day" cx="180" cy="180" r="148" transform="rotate(-90 180 180)"/>
+          <circle class="ring" id="arc-night" cx="180" cy="180" r="148" transform="rotate(-90 180 180)"/>
+          <text id="lbl-noon" class="day-label" x="350" y="184" text-anchor="end">12</text>
+          <text id="lbl-6" x="180" y="38" text-anchor="middle">6</text>
+          <text id="lbl-18" x="180" y="338" text-anchor="middle">18</text>
+          <text id="lbl-mid" x="10" y="184" text-anchor="start">24</text>
+          <text id="ico-sun" class="big-ico" x="292" y="191" text-anchor="middle">☀️</text>
+          <text id="ico-moon" class="big-ico" x="68" y="191" text-anchor="middle">🌙</text>
+          <g id="hand">
+            <line id="hand-line" x1="180" y1="180" x2="180" y2="40" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="180" cy="180" r="10" fill="var(--accent)"/>
+          </g>
+        </svg>
+
+        <div class="day-chips" id="dayChips" role="group" aria-label="Choose a day of the year">
+          <button class="chip" data-day="80">Mar 21</button>
+          <button class="chip active" data-day="172">Jun 21</button>
+          <button class="chip" data-day="265">Sep 22</button>
+          <button class="chip" data-day="355">Dec 21</button>
+        </div>
+
+        <div class="status-box" aria-live="polite">
+          <span class="status-dot" id="statusDot"></span>
+          <div>
+            <b id="statusTitle">Dusk · heading to roost</b>
+            <span id="statusText"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h3 class="serif" id="nightHeading" style="font-size:1.7rem;margin:0 0 6px">How a night unfolds</h3>
+        <p class="muted" id="nightSub" style="margin:0 0 6px"></p>
+        <ul class="stage-list" id="stageList">
+          <li data-part="day"><b>Daylight</b> — busy scratching, eating, dust-bathing and socialising. Chickens take short daytime naps, especially in warm, quiet moments, but the dark is when real sleep happens.</li>
+          <li data-part="dusk"><b>Dusk · roosting time</b> — the flock heads indoors and upward. In one study, more than 90% of hens were on perches within 10 minutes of lights-off, packed onto the top perch.</li>
+          <li data-part="first"><b>First half of night</b> — mostly slow-wave sleep. Hens cluster side by side, tucked in for warmth, in the most protected spot they can reach.</li>
+          <li data-part="second"><b>Second half of night</b> — REM sleep becomes more frequent. Roosters begin to crow around 2 hours before dawn, even if the light has not changed yet.</li>
+          <li data-part="dawn"><b>Dawn</b> — the top-ranking rooster crows first; lower-ranking males follow in order. As light returns, the birds stretch, shake out their feathers and hop down to start the day.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MYTHS ============ -->
+<section id="myths">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Myth-busting</span>
+      <h2>Five things people get wrong</h2>
+      <p>Some of these are half-true, which is why they stick. Tap the card to reveal what the evidence actually says.</p>
+    </div>
+
+    <div class="myths">
+      <div class="myth reveal">
+        <div class="q"><span class="mark">Claim</span><br>"Chickens can't see in the dark, so they don't really sleep — they just sit there."</div>
+        <div class="a"><span class="mark">Evidence</span><br><b>Partly true, but the conclusion is wrong.</b> A chicken's retina is about 86% cones and only ~14% rods, so night vision is poor — they are effectively night-blind. That's exactly <em>why</em> they head for a high, safe roost and sleep through the dark. Sitting still with eyes shut <em>is</em> the sleep.</div>
+        <button type="button" aria-expanded="false">Reveal the science</button>
+      </div>
+      <div class="myth reveal">
+        <div class="q"><span class="mark">Claim</span><br>"Chickens only need 4–6 hours of sleep."</div>
+        <div class="a"><span class="mark">Evidence</span><br><b>No — that underestimates it badly.</b> EEG studies of laying hens found they sleep for roughly 70–80% of a 10–12 hour dark period: about 7–9.5 hours at night, plus brief daytime dozes. The exact total shifts with the season and the bird.</div>
+        <button type="button" aria-expanded="false">Reveal the science</button>
+      </div>
+      <div class="myth reveal">
+        <div class="q"><span class="mark">Claim</span><br>"Birds have half a brain awake — so chickens sleep with one eye open all the time."</div>
+        <div class="a"><span class="mark">Evidence</span><br><b>Overstated.</b> Some birds, like ducks on the edge of a group, clearly sleep with one hemisphere while the other stays alert. Chicks do show monocular sleep, and the eye they keep open depends on experience and who is around — but "half the brain always awake" is not a fair description of a sleeping hen.</div>
+        <button type="button" aria-expanded="false">Reveal the science</button>
+      </div>
+      <div class="myth reveal">
+        <div class="q"><span class="mark">Claim</span><br>"They're called 'bird-brained' sleepers — they don't dream."</div>
+        <div class="a"><span class="mark">Evidence</span><br><b>We don't know — but they have the hardware.</b> Chickens experience REM sleep, the stage linked to dreaming in mammals. Whether they actually experience dreams, and what those would contain, is an open question. Songbirds show the strongest evidence of "dream-like" replay, but nothing like that has been proven in chickens.</div>
+        <button type="button" aria-expanded="false">Reveal the science</button>
+      </div>
+      <div class="myth reveal">
+        <div class="q"><span class="mark">Claim</span><br>"Leaving a light on at night keeps chickens awake — but a little light can't hurt."</div>
+        <div class="a"><span class="mark">Evidence</span><br><b>Even tiny amounts of light matter.</b> In hens, just 5 minutes of 20-lux light every half hour was enough to wake them from sleep. Light at night also disrupts sleep in wild birds. That's why welfare guidance calls for a proper dark period — typically at least 8 hours for laying hens.</div>
+        <button type="button" aria-expanded="false">Reveal the science</button>
+      </div>
+      <div class="myth reveal">
+        <div class="q"><span class="mark">Claim</span><br>"The boss chicken always gets the best spot on the perch."</div>
+        <div class="a"><span class="mark">Evidence</span><br><b>Plausible, but not proven.</b> Chickens do form a pecking order, and dominant birds get priority for food, nests and space. Some evidence suggests higher-ranking hens use perches more at night and may displace others at lights-off — but it's weaker than the folklore suggests.</div>
+        <button type="button" aria-expanded="false">Reveal the science</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NUMBERS ============ -->
+<section id="numbers" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">By the numbers</span>
+      <h2>What the recordings show</h2>
+      <p>Figures from EEG studies of laying hens (Ookawa &amp; Gotoh, 1991; Putyora et al., 2023).</p>
+    </div>
+
+    <div class="num-grid">
+      <div class="num reveal"><b>518 <small style="font-size:1rem;font-family:Inter;font-weight:600;color:var(--ink-3)">min</small></b><span>asleep during a 10 h dark period — about 86% of the night (Ookawa &amp; Gotoh, 1991)</span></div>
+      <div class="num reveal"><b>~58–60%</b><span>of the dark period spent in slow-wave sleep, with REM on top (Putyora et al., 2023)</span></div>
+      <div class="num reveal"><b>~12–18%</b><span>of the dark period in REM — in hundreds of very short bursts</span></div>
+    </div>
+
+    <div class="chart-card reveal">
+      <div>
+        <h3 class="serif">Where a hen's night goes</h3>
+        <p>Proportion of a 10-hour dark period, from EEG recordings: about three-quarters asleep, one-quarter awake. (Approximate values from the studies above.)</p>
+        <div class="legend">
+          <div><i style="background:var(--purple)"></i>Slow-wave (NREM) sleep</div>
+          <div><i style="background:var(--accent)"></i>REM sleep</div>
+          <div><i style="background:var(--sun)"></i>Drowsy / awake</div>
+        </div>
+      </div>
+      <svg class="donut" id="donut" viewBox="0 0 200 200" role="img" aria-label="Donut chart: about 65% slow-wave sleep, 12% REM sleep, 23% awake">
+        <circle cx="100" cy="100" r="70" fill="none" stroke="var(--bg-2)" stroke-width="28"/>
+        <circle id="d-sws" cx="100" cy="100" r="70" fill="none" stroke="var(--purple)" stroke-width="28" stroke-dasharray="0 439.8" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+        <circle id="d-rem" cx="100" cy="100" r="70" fill="none" stroke="var(--accent)" stroke-width="28" stroke-dasharray="0 439.8" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+        <circle id="d-awake" cx="100" cy="100" r="70" fill="none" stroke="var(--sun)" stroke-width="28" stroke-dasharray="0 439.8" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+        <text x="100" y="97" text-anchor="middle" style="font-family:Fraunces,serif;font-weight:800;font-size:30px;fill:var(--ink)">~77%</text>
+        <text x="100" y="116" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:10px;fill:var(--ink-3);font-weight:600">of the night asleep</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+      <span class="eyebrow">Cluck Quiz</span>
+      <h2>Did it stick?</h2>
+      <p>Five quick questions. No peeking… or do peek — it's an educational site.</p>
+    </div>
+
+    <div class="quiz reveal" id="quizBox">
+      <div class="quiz-top"><span id="qCount">Question 1 of 5</span><span id="qScore">Score: 0</span></div>
+      <div class="qbar"><i id="qBar"></i></div>
+      <div id="qBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section id="sources" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Go deeper</span>
+      <h2>Sources &amp; further reading</h2>
+      <p>Every claim on this page traces back to peer-reviewed research or reputable science communication. Links open the original papers where available.</p>
+    </div>
+
+    <div class="sources">
+      <a class="src reveal" href="https://pubmed.ncbi.nlm.nih.gov/3432393/" target="_blank" rel="noopener"><span class="n">01</span><div><b>Sleep in the domestic hen (Gallus domesticus)</b><span>van Luijtelaar et al., Physiology &amp; Behavior, 1987</span></div></a>
+      <a class="src reveal" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10093027/" target="_blank" rel="noopener"><span class="n">02</span><div><b>The Effects of Mild Disturbances on Sleep Behaviour in Laying Hens</b><span>Putyora, Brocklehurst &amp; Sandilands, Animals, 2023</span></div></a>
+      <a class="src reveal" href="https://www.jstage.jst.go.jp/article/chikusan1924/62/12/62_12_1129/_article/-char/en" target="_blank" rel="noopener"><span class="n">03</span><div><b>Electroencephalographic observation of sleep in laying hens</b><span>Ookawa &amp; Gotoh, Jpn. J. Zootech. Sci., 1991</span></div></a>
+      <a class="src reveal" href="https://leskulab.org/wp-content/uploads/2023/02/ungurean-et-al-2023.pdf" target="_blank" rel="noopener"><span class="n">04</span><div><b>Sleep in birds</b><span>Ungurean, Lesku &amp; Rattenborg, Encyclopedia of Sleep and Circadian Rhythms, 2023</span></div></a>
+      <a class="src reveal" href="https://hal.science/hal-04966085v1/file/CH0011_Rattenborg_v3_FINAL.pdf" target="_blank" rel="noopener"><span class="n">05</span><div><b>Sleep in Nonmammalian Vertebrates</b><span>Rattenborg, Lesku &amp; Libourel, Principles and Practice of Sleep Medicine, 2022</span></div></a>
+      <a class="src reveal" href="https://ngdc.cncb.ac.cn/openlb/publication/OLB-PM-10804269" target="_blank" rel="noopener"><span class="n">06</span><div><b>Night-time roosting in laying hens</b><span>Olsson &amp; Keeling, Appl. Anim. Behav. Sci., 2000</span></div></a>
+      <a class="src reveal" href="https://www.nature.com/articles/srep11683" target="_blank" rel="noopener"><span class="n">07</span><div><b>The highest-ranking rooster has priority to announce the break of dawn</b><span>Shimmura, Ohashi &amp; Yoshimura, Scientific Reports, 2015</span></div></a>
+      <a class="src reveal" href="https://www.nature.com/articles/srep13557" target="_blank" rel="noopener"><span class="n">08</span><div><b>Light pollution disrupts sleep in free-living animals</b><span>Raap, Pinxten &amp; Eens, Scientific Reports, 2015</span></div></a>
+      <a class="src reveal" href="https://www.sciencedirect.com/science/article/abs/pii/S0166432802000591" target="_blank" rel="noopener"><span class="n">09</span><div><b>Light exposure of the chick embryo influences monocular sleep</b><span>Bobbo et al., Behav. Brain Res., 2002</span></div></a>
+      <a class="src reveal" href="https://www.pure.ed.ac.uk/ws/files/9925678/UseOfPerchesAndNestboxes.pdf" target="_blank" rel="noopener"><span class="n">10</span><div><b>Use of perches and nestboxes by laying hens in relation to social status</b><span>Cordiner &amp; Savory, Appl. Anim. Behav. Sci., 2001</span></div></a>
+      <a class="src reveal" href="https://link.springer.com/article/10.1007/s00441-007-0572-6/fulltext.html" target="_blank" rel="noopener"><span class="n">11</span><div><b>Retinal cone diversity in the chick (cone:rod ratio ~86:14)</b><span>López-López et al., Cell &amp; Tissue Research, 2008</span></div></a>
+      <a class="src reveal" href="https://www.allaboutbirds.org/news/do-birds-dream/" target="_blank" rel="noopener"><span class="n">12</span><div><b>Do Birds Dream?</b><span>Cornell Lab of Ornithology, All About Birds</span></div></a>
+      <a class="src reveal" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4988547/" target="_blank" rel="noopener"><span class="n">13</span><div><b>Perch use by laying hens in a commercial aviary</b><span>Campbell et al., Poultry Science, 2016</span></div></a>
+      <a class="src reveal" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10571886/" target="_blank" rel="noopener"><span class="n">14</span><div><b>The Effects of Commercially-Relevant Disturbances on Sleep in Laying Hens</b><span>Putyora, Brocklehurst &amp; Sandilands, Animals, 2023</span></div></a>
+    </div>
+
+    <div class="note reveal">
+      <b>A note on certainty:</b> Sleep science is genuinely hard — you can't ask a chicken whether it dreamed. Where a claim on this page is debated or based on a small number of animals, the text says so. "Chickens can dream" is best read as <em>they have the sleep stage associated with dreaming</em>, not as proven fact.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true" width="28" height="28"><circle cx="20" cy="20" r="19" fill="#fde3d7"/><path d="M10 24c0-5 4-9 9-9 2-3 6-4 9-2l-3 3c3 0 6 2 6 5l-5-1c0 4-4 7-9 7-4 0-7-1-7-3z" fill="#e4572e"/><circle cx="27" cy="19" r="1.3" fill="#2a1f1a"/><path d="M29 21l3 1-3 1z" fill="#f6b319"/></svg>
+      Cluck Science
+    </a>
+    <span>Made for curious minds. All facts linked to peer-reviewed sources — check the numbers, ask questions, sleep on it.</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+/* ---------- star field ---------- */
+(function(){
+  const box = document.getElementById("stars");
+  if(!box) return;
+  const n = 46;
+  let html = "";
+  for(let i=0;i<n;i++){
+    const s = (Math.random()*2 + 1).toFixed(1);
+    html += `<span class="star" style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*55).toFixed(1)}%;width:${s}px;height:${s}px;animation-delay:${(Math.random()*3).toFixed(2)}s"></span>`;
+  }
+  box.innerHTML = html;
+})();
+
+/* ---------- theme ---------- */
+const htmlEl = document.documentElement;
+const themeBtn = document.getElementById("themeBtn");
+const params = new URLSearchParams(window.location.search);
+let savedTheme = (() => { try { return localStorage.getItem("cluck-theme"); } catch(e){ return null; } })();
+if(params.get("theme") === "dark" || params.get("theme") === "light") savedTheme = params.get("theme");
+if(savedTheme){ htmlEl.dataset.theme = savedTheme; }
+function syncThemeIcon(){
+  themeBtn.textContent = htmlEl.dataset.theme === "dark" ? "☀️" : "🌙";
+  themeBtn.setAttribute("aria-label", htmlEl.dataset.theme === "dark" ? "Switch to day theme" : "Switch to night theme");
+}
+syncThemeIcon();
+themeBtn.addEventListener("click", () => {
+  htmlEl.dataset.theme = htmlEl.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("cluck-theme", htmlEl.dataset.theme); } catch(e){}
+  syncThemeIcon();
+});
+
+/* ---------- scroll progress + reveal ---------- */
+const progress = document.getElementById("progress");
+function onScroll(){
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+}
+document.addEventListener("scroll", onScroll, {passive:true});
+onScroll();
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+  });
+}, {threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ---------- generating EEG traces ---------- */
+(function(){
+  function makePath(kind){
+    const W = 400, H = 96;
+    let pts = [];
+    if(kind === "sws"){
+      for(let x=0; x<=W; x+=2){
+        const env = 0.55 + 0.25*Math.sin(x/37) + 0.18*Math.sin(x/13);
+        const y = 48 + env * 26 * Math.sin(x*0.09) + 6*Math.sin(x*0.21) + 3*Math.sin(x*0.6);
+        pts.push([x, y]);
+      }
+    } else {
+      for(let x=0; x<=W; x+=2){
+        const phase = x % 90;
+        let y = 48 + 2*Math.sin(x*0.9);
+        if(phase < 30){
+          y += 22*Math.sin(phase*0.42) * Math.sin(Math.PI*phase/30);
+        }
+        pts.push([x, y]);
+      }
+    }
+    let d = "M" + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" L");
+    return d + " L" + W + "," + H + " L0," + H + " Z" ;
+  }
+  function setTrace(sel, kind){
+    const p = document.querySelector(sel);
+    if(!p) return;
+    p.setAttribute("d", makePath(kind));
+    p.setAttribute("fill", "none");
+  }
+  setTrace("#stageSws .trace-a", "sws");
+  setTrace("#stageRem .trace-b", "rem");
+})();
+
+/* ---------- day / night clock ---------- */
+(function(){
+  const C = 2 * Math.PI * 148; // ring circumference
+  const arcDay = document.getElementById("arc-day");
+  const arcNight = document.getElementById("arc-night");
+    const hand = document.getElementById("hand");
+    const statusDot = document.getElementById("statusDot");
+    const statusTitle = document.getElementById("statusTitle");
+    const statusText = document.getElementById("statusText");
+    const nightSub = document.getElementById("nightSub");
+    const chips = Array.from(document.querySelectorAll("#dayChips .chip"));
+    const listItems = Array.from(document.querySelectorAll("#stageList li"));
+    let userPicked = false;
+
+  function sunTimes(dayOfYear, lat, lon, tz){
+    // NOAA-style sunrise/sunset (minutes from local midnight)
+    const rad = Math.PI/180;
+    const g = 2*Math.PI/365 * (dayOfYear - 1 + 0.5);
+    const eq = 229.18 * (0.000075 + 0.001868*Math.cos(g) - 0.032077*Math.sin(g) - 0.014615*Math.cos(2*g) - 0.040849*Math.sin(2*g));
+    const decl = 0.006918 - 0.399912*Math.cos(g) + 0.070257*Math.sin(g) - 0.006758*Math.cos(2*g) + 0.000907*Math.sin(2*g) - 0.002697*Math.cos(3*g) + 0.00148*Math.sin(3*g);
+    const ha = Math.acos(Math.max(-1, Math.min(1, (Math.cos(90.833*rad) - Math.sin(lat*rad)*Math.sin(decl)) / (Math.cos(lat*rad)*Math.cos(decl)))));
+    const haDeg = ha*180/Math.PI;
+    const noon = 720 - 4*(lon - 15*tz) - eq; // minutes
+    const sr = noon - haDeg*4;
+    const ss = noon + haDeg*4;
+    return {sr, ss};
+  }
+  function fmt(m){
+    m = ((m%1440)+1440)%1440;
+    const h = Math.floor(m/60), mm = Math.round(m%60);
+    const hh = ((h+11)%12)+1;
+    const ap = h < 12 ? "am" : "pm";
+    return hh + ":" + String(mm).padStart(2,"0") + " " + ap;
+  }
+  function draw(day, hour){
+    // Generalised mid-latitude (US Great Lakes), local mean time — illustrative
+    const t = sunTimes(day, 42.5, -80, -5);
+    const srH = t.sr / 60;
+    const ssH = t.ss / 60;
+    const D = 1440 - (t.ss - t.sr); // dark length minutes
+    const fracNight = D / 1440;
+    const fracDay = 1 - fracNight;
+
+    // day arc starts at sunrise; 6:00 at top, 12:00 right, 18:00 bottom, 24:00 left
+    // NB: the dial is not time-proportional (6-18 stretches 163°, 18-6 only 197°), vetted visually
+    const dayLen = C * fracDay;
+    const nightLen = C * fracNight;
+    arcDay.setAttribute("stroke", "var(--sun)");
+    arcDay.setAttribute("stroke-dasharray", dayLen + " " + C);
+    arcDay.setAttribute("stroke-dashoffset", -C * (t.sr/1440));
+    // night arc = two spans: evening (sunset -> midnight) + morning (midnight -> sunrise)
+    const eveLen = C * ((1440 - t.ss) / 1440);
+    const mornLen = C * (t.sr / 1440);
+    arcNight.setAttribute("stroke-dasharray",
+      eveLen + " " + (C - eveLen) + " " + mornLen + " " + (C - mornLen));
+    arcNight.setAttribute("stroke-dashoffset", -C * (t.ss/1440));
+
+    // hand: hour 0 -> straight up (180deg); 24h -> 180 + frac*360
+    hand.style.transform = "rotate(" + ((hour/24)*360) + "deg)";
+
+    // status
+    let title, text, mode, part;
+    const dayMinutes = 1440 - D;
+    if(hour >= srH && hour < ssH){
+      title = "Daytime · awake and busy";
+      text = "Daylight lasts about " + (Math.round(dayMinutes/6)/10) + " hours. Chickens eat, scratch and dust-bathe — with the odd short nap. Sunset is at " + fmt(t.ss) + ".";
+      mode = "day"; part = "day";
+    } else {
+      // night: measure relative to sunset
+      const nightStart = hour >= ssH ? hour : hour + 24;
+      const nightEnd = ssH + D/60;
+      const into = nightStart - ssH;
+      if(into < 0.6){
+        title = "Dusk · heading to roost";
+        text = "Sunset was at " + fmt(t.ss) + ". Within minutes, the flock files onto the highest perches and settles in for the night.";
+        mode = "eve"; part = "dusk";
+      } else if(nightStart > nightEnd - 1.6){
+        title = "Dawn is coming";
+        text = "Roosters start crowing about 2 hours before sunrise (" + fmt(t.sr) + "), even in the dark. REM sleep is becoming more frequent.";
+        mode = "eve"; part = "dawn";
+      } else {
+        title = "Night · asleep on the perch";
+        text = "Dark lasts about " + (Math.floor(D/60)) + " h " + (Math.round(D%60)) + " min. Hens spend most of it asleep: mainly slow-wave sleep, with short REM bursts.";
+        mode = "night"; part = into < D/60 * 0.5 ? "first" : "second";
+      }
+    }
+    statusTitle.textContent = title;
+    statusText.textContent = text;
+    statusDot.className = "status-dot" + (mode === "night" ? " night" : mode === "eve" ? " eve" : "");
+    listItems.forEach(li => {
+      li.classList.toggle("now", li.dataset.part === part);
+    });
+
+    nightSub.textContent = "Illustrative mid-latitude day: sunrise " + fmt(t.sr) + ", sunset " + fmt(t.ss) + " — daylight " + (Math.floor((1440 - D)/60)) + " h " + (Math.round((1440 - D)%60)) + " min, dark " + Math.floor(D/60) + " h " + (Math.round(D%60)) + " min.";
+    return {t, D};
+  }
+
+  chips.forEach(c => c.addEventListener("click", () => {
+    userPicked = true;
+    chips.forEach(x => x.classList.remove("active"));
+    c.classList.add("active");
+    currentDay = Number(c.dataset.day);
+    draw(currentDay, currentHour);
+  }));
+
+  let currentDay = 172;
+  let currentHour = 20.4; // ~8:24pm, just after sunset in June
+  let dragging = false;
+  draw(currentDay, currentHour);
+
+  // dragging on clock svg
+  const clockSvg = document.querySelector(".clock-svg");
+  function angleToHour(angleDeg){
+    // svg is rotated -90 at top for arcs; hand rotation 0..360 corresponds to 0h..24h from top
+    let a = (angleDeg + 90) % 360;
+    if(a < 0) a += 360;
+    return (a / 360) * 24;
+  }
+  function pointer(e){
+    const r = clockSvg.getBoundingClientRect();
+    const cx = r.left + r.width/2, cy = r.top + r.height/2;
+    const evt = e.touches ? e.touches[0] : e;
+    return Math.atan2(evt.clientY - cy, evt.clientX - cx) * 180 / Math.PI;
+  }
+  clockSvg.addEventListener("mousedown", e => { dragging = true; userPicked = true; currentHour = angleToHour(pointer(e)); draw(currentDay, currentHour); });
+  window.addEventListener("mousemove", e => { if(!dragging) return; currentHour = angleToHour(pointer(e)); draw(currentDay, currentHour); });
+  window.addEventListener("mouseup", () => dragging = false);
+  clockSvg.addEventListener("touchstart", e => { dragging = true; userPicked = true; currentHour = angleToHour(pointer(e)); draw(currentDay, currentHour); e.preventDefault(); }, {passive:false});
+  window.addEventListener("touchmove", e => { if(!dragging) return; currentHour = angleToHour(pointer(e)); draw(currentDay, currentHour); }, {passive:false});
+  window.addEventListener("touchend", () => dragging = false);
+
+  // slow autoplay through an evening
+  setInterval(() => {
+    if(userPicked) return;
+    currentHour = (currentHour + 0.2) % 24; // every 4 seconds advance ~48 min
+    draw(currentDay, currentHour);
+  }, 4000);
+})();
+
+/* ---------- myths ---------- */
+document.querySelectorAll(".myth").forEach(card => {
+  const btn = card.querySelector("button");
+  btn.addEventListener("click", () => {
+    const open = card.classList.toggle("open");
+    btn.textContent = open ? "Hide" : "Reveal the science";
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+});
+
+/* ---------- donut ---------- */
+(function(){
+  const C = 2 * Math.PI * 70; // 439.82
+  const svg = document.getElementById("donut");
+  const parts = [
+    {el: document.getElementById("d-sws"), pct: 0.65},
+    {el: document.getElementById("d-rem"), pct: 0.12},
+    {el: document.getElementById("d-awake"), pct: 0.23},
+  ];
+  function draw(){
+    let offset = 0;
+    parts.forEach(p => {
+      const len = C * p.pct;
+      p.el.setAttribute("stroke-dasharray", len + " " + (C - len));
+      p.el.setAttribute("stroke-dashoffset", -offset);
+      offset += len;
+    });
+  }
+  const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ draw(); obs.disconnect(); } }), {threshold:.35});
+  obs.observe(svg);
+})();
+
+/* ---------- quiz ---------- */
+(function(){
+  const questions = [
+    {
+      q: "Roughly how much of a 10–12 hour dark period do laying hens spend asleep?",
+      opts: ["About 20–30%", "About 45–50%", "About 70–80%", "Almost 100%"],
+      a: 2,
+      why: "EEG recordings from laying hens found they sleep for roughly 70–80% of the dark period — mostly slow-wave sleep, with short bursts of REM."
+    },
+    {
+      q: "What is remarkable about REM sleep in chickens?",
+      opts: ["They never have REM sleep", "It arrives in brief episodes of seconds, without full-body paralysis", "It lasts for hours at a time", "It only happens during the day"],
+      a: 1,
+      why: "Bird REM is lightning-fast: hundreds of tiny episodes, most under 10 seconds, and the body is not fully paralysed — a bird can even REM-sleep while standing."
+    },
+    {
+      q: "Why do chickens head to a high roost at dusk?",
+      opts: ["They can see better in the dark than by day", "They are social and hate being alone", "Their night vision is poor, and height keeps them safe from ground predators", "They use the perch to keep warm in winter"],
+      a: 2,
+      why: "A chicken's retina is about 86% cones and only ~14% rods, so they see poorly at night. Roosting high — more than 90% are on perches within 10 minutes of lights-off — is a sensible safety strategy."
+    },
+    {
+      q: "Which of these is true about a chicken's internal clock?",
+      opts: ["Roosters only crow when they see sunlight", "Roosters crow about 2 hours before dawn, driven by an inner clock", "Chickens have no circadian rhythm", "They only sleep after dark and never nap in the day"],
+      a: 1,
+      why: "In experiments, roosters began crowing about 2 hours before light onset, even under constant dim light — their free-running cycle was about 23.8 hours."
+    },
+    {
+      q: "What does the evidence say about chickens and dreaming?",
+      opts: ["Proven: they dream about foraging", "They have REM sleep, so they may dream — but it isn't proven", "They definitely do not have REM sleep", "Chickens dream only during the day"],
+      a: 1,
+      why: "Chickens experience REM sleep, the stage linked to dreaming in mammals. Whether they experience dreams, and what they contain, remains an open question."
+    }
+  ];
+  let idx = 0, score = 0, answered = false;
+  const qBody = document.getElementById("qBody");
+  const qCount = document.getElementById("qCount");
+  const qScore = document.getElementById("qScore");
+  const qBar = document.getElementById("qBar");
+
+  function render(){
+    answered = false;
+    qCount.textContent = "Question " + (idx + 1) + " of " + questions.length;
+    qScore.textContent = "Score: " + score;
+    qBar.style.width = ((idx) / questions.length * 100) + "%";
+    const Q = questions[idx];
+    qBody.innerHTML = `
+      <h3>${Q.q}</h3>
+      <div class="opts">
+        ${Q.opts.map((o,i) => `<button class="opt" data-i="${i}"><span class="key">${"ABCD"[i]}</span><span>${o}</span></button>`).join("")}
+      </div>
+      <div class="feedback" id="fb"></div>
+      <div class="quiz-actions"><button class="btn btn-primary" id="nextBtn" style="visibility:hidden">Next →</button></div>
+    `;
+    qBody.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => answer(Number(b.dataset.i))));
+    document.getElementById("nextBtn").addEventListener("click", next);
+  }
+
+  function answer(i){
+    if(answered) return;
+    answered = true;
+    const Q = questions[idx];
+    const opts = qBody.querySelectorAll(".opt");
+    opts.forEach((b, j) => {
+      b.disabled = true;
+      if(j === Q.a) b.classList.add("correct");
+      if(j === i && i !== Q.a) b.classList.add("wrong");
+    });
+    if(i === Q.a) score++;
+    qScore.textContent = "Score: " + score;
+    const fb = document.getElementById("fb");
+    fb.className = "feedback show";
+    fb.innerHTML = (i === Q.a ? "<b>Correct! ✅</b> " : "<b>Not quite.</b> ") + Q.why;
+    document.getElementById("nextBtn").style.visibility = "visible";
+    if(idx === questions.length - 1) document.getElementById("nextBtn").textContent = "See result →";
+  }
+
+  function next(){
+    idx++;
+    if(idx < questions.length){ render(); return; }
+    qBar.style.width = "100%";
+    qCount.textContent = "Finished";
+    qScore.textContent = "Score: " + score;
+    let msg;
+    if(score === 5) msg = "Flawless. You are the top rooster of chicken sleep science.";
+    else if(score >= 3) msg = "Nice work — you clearly paid attention at the roost.";
+    else msg = "No shame in that — sleep science is tricky. Scroll back and give the myths another go.";
+    qBody.innerHTML = `
+      <div class="quiz-result">
+        <div class="score">${score}/${questions.length}</div>
+        <p>${msg}</p>
+        <button class="btn btn-primary" id="again">Try again</button>
+      </div>`;
+    document.getElementById("again").addEventListener("click", () => { idx = 0; score = 0; render(); });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
